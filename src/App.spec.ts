@@ -2,13 +2,26 @@ import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import App from './App.vue'
 
-describe('App (fase 1)', () => {
+describe('App', () => {
   it('klik op de knop verhoogt punten in de UI', async () => {
     const wrapper = mount(App)
     await wrapper.get('.clicker-button').trigger('click')
     await wrapper.get('.clicker-button').trigger('click')
     expect(wrapper.get('.clicker-button').text()).toContain('2')
     expect(wrapper.get('.stats').text()).toContain('2')
+    wrapper.unmount()
+  })
+
+  it('koop via de shop verlaagt punten en verhoogt PPS', async () => {
+    const wrapper = mount(App)
+    for (let i = 0; i < 10; i += 1) await wrapper.get('.clicker-button').trigger('click')
+
+    const buyButton = wrapper.findAll('.upgrade__buy')[0]
+    expect(buyButton.attributes('disabled')).toBeUndefined()
+    await buyButton.trigger('click')
+
+    expect(wrapper.get('.clicker-button').text()).toContain('0')
+    expect(wrapper.get('.stats').text()).toContain('0.2')
     wrapper.unmount()
   })
 })

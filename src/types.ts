@@ -13,6 +13,11 @@ export interface GameState {
   lastSaved: number
 }
 
+export interface UpgradeWithCost extends Upgrade {
+  cost: number
+  affordable: boolean
+}
+
 export const DEFAULT_UPGRADES: readonly Upgrade[] = [
   { id: 'cursor', name: 'Cursor', baseCost: 10, costMultiplier: 1.15, pps: 0.2, owned: 0 },
   { id: 'helper', name: 'Helper', baseCost: 100, costMultiplier: 1.15, pps: 1, owned: 0 },

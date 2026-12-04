@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import ClickerButton from './components/ClickerButton.vue'
 import StatsPanel from './components/StatsPanel.vue'
+import UpgradeShop from './components/UpgradeShop.vue'
 import { useGameState } from './composables/useGameState'
 
-const { state, pps, click } = useGameState()
+const { state, pps, upgradesWithCost, click, buy } = useGameState()
 </script>
 
 <template>
@@ -16,6 +17,8 @@ const { state, pps, click } = useGameState()
       <ClickerButton :points="state.points" @click="click" />
       <StatsPanel :points="state.points" :pps="pps" />
     </div>
+
+    <UpgradeShop :upgrades="upgradesWithCost" :points="state.points" @buy="buy" />
   </main>
 </template>
 
