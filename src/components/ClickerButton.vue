@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import { formatNumber } from '../utils/format'
+
 defineProps<{ points: number }>()
 const emit = defineEmits<{ click: [] }>()
 </script>
 
 <template>
   <button class="clicker-button" type="button" aria-label="Klik voor een punt" @click="emit('click')">
-    <span class="clicker-button__points">{{ points }}</span>
+    <span class="clicker-button__points">{{ formatNumber(points) }}</span>
     <span class="clicker-button__caption">punten</span>
   </button>
 </template>
@@ -18,6 +20,8 @@ const emit = defineEmits<{ click: [] }>()
   justify-content: center;
   width: 220px;
   height: 220px;
+  max-width: 80vw;
+  max-height: 80vw;
   border: 4px solid var(--color-accent);
   border-radius: 50%;
   background: var(--color-surface);
@@ -38,7 +42,7 @@ const emit = defineEmits<{ click: [] }>()
 }
 
 .clicker-button__points {
-  font-size: 2.75rem;
+  font-size: clamp(2rem, 8vw, 2.75rem);
   font-weight: 700;
   line-height: 1;
 }

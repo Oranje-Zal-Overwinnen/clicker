@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import { formatNumber } from '../utils/format'
+
 defineProps<{ points: number; pps: number }>()
 </script>
 
 <template>
-  <section class="stats" aria-label="Statistieken">
+  <section class="stats" aria-label="Statistieken" aria-live="polite">
     <div class="stats__item">
-      <span class="stats__value">{{ points }}</span>
+      <span class="stats__value">{{ formatNumber(points) }}</span>
       <span class="stats__label">punten</span>
     </div>
     <div class="stats__item">
-      <span class="stats__value">{{ pps }}</span>
+      <span class="stats__value">{{ formatNumber(pps) }}</span>
       <span class="stats__label">punten / seconde</span>
     </div>
   </section>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Upgrade } from '../types'
+import { formatNumber } from '../utils/format'
 
 const props = defineProps<{
   upgrade: Upgrade
@@ -11,10 +12,13 @@ const emit = defineEmits<{ buy: [id: string] }>()
 </script>
 
 <template>
-  <li class="upgrade" :class="{ 'upgrade--affordable': props.affordable }">
+  <li
+    class="upgrade"
+    :class="props.affordable ? 'upgrade--affordable' : 'upgrade--unaffordable'"
+  >
     <div class="upgrade__info">
       <span class="upgrade__name">{{ props.upgrade.name }}</span>
-      <span class="upgrade__meta">{{ props.upgrade.owned }} bezit · {{ props.upgrade.pps }} PPS</span>
+      <span class="upgrade__meta">{{ props.upgrade.owned }} bezit · {{ formatNumber(props.upgrade.pps) }} PPS</span>
     </div>
     <button
       class="upgrade__buy"
@@ -23,7 +27,7 @@ const emit = defineEmits<{ buy: [id: string] }>()
       :aria-label="`Koop ${props.upgrade.name} voor ${props.cost} punten`"
       @click="emit('buy', props.upgrade.id)"
     >
-      {{ props.cost }}
+      {{ formatNumber(props.cost) }}
     </button>
   </li>
 </template>
@@ -42,6 +46,10 @@ const emit = defineEmits<{ buy: [id: string] }>()
 
 .upgrade--affordable {
   border-color: var(--color-accent);
+}
+
+.upgrade--unaffordable {
+  opacity: 0.75;
 }
 
 .upgrade__info {

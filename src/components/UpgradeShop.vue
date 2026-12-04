@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import UpgradeItem from './UpgradeItem.vue'
+import { formatNumber } from '../utils/format'
 import type { UpgradeWithCost } from '../types'
 
 defineProps<{
@@ -14,7 +15,7 @@ const emit = defineEmits<{ buy: [id: string] }>()
   <section class="shop" aria-label="Upgrades">
     <header class="shop__header">
       <h2>Upgrades</h2>
-      <span class="shop__balance">{{ points }} punten</span>
+      <span class="shop__balance">{{ formatNumber(points) }} punten</span>
     </header>
     <ul class="shop__list">
       <UpgradeItem

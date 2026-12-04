@@ -19,6 +19,11 @@ describe('ClickerButton', () => {
     await wrapper.trigger('click')
     expect(wrapper.emitted('click')).toHaveLength(1)
   })
+
+  it('formatteert grote aantallen', () => {
+    const wrapper = mount(ClickerButton, { props: { points: 1234 } })
+    expect(wrapper.text()).toContain('1.23k')
+  })
 })
 
 describe('StatsPanel', () => {
@@ -27,19 +32,34 @@ describe('StatsPanel', () => {
     expect(wrapper.text()).toContain('12')
     expect(wrapper.text()).toContain('4')
   })
+
+  it('formatteert grote waarden en is toegankelijk', () => {
+    const wrapper = mount(StatsPanel, { props: { points: 1_500_000, pps: 2000 } })
+    expect(wrapper.text()).toContain('1.5M')
+    expect(wrapper.text()).toContain('2k')
+    expect(wrapper.get('.stats').attributes('aria-live')).toBe('polite')
+  })
 })
 
 describe('UpgradeItem', () => {
   it('is disabled als niet affordable en emit de juiste id', async () => {
     const wrapper = mount(UpgradeItem, { props: { upgrade, cost: 10, affordable: false } })
     expect(wrapper.get('button').attributes('disabled')).toBeDefined()
+    expect(wrapper.get('li').classes()).toContain('upgrade--unaffordable')
 
     await wrapper.get('button').trigger('click')
     expect(wrapper.emitted('buy')).toBeUndefined()
 
     await wrapper.setProps({ affordable: true })
+    expect(wrapper.get('li').classes()).toContain('upgrade--affordable')
     await wrapper.get('button').trigger('click')
     expect(wrapper.emitted('buy')).toEqual([['cursor']])
+  })
+
+  it('formatteert de prijs van een dure upgrade', () => {
+    const wrapper = mount(UpgradeItem, { props: { upgrade, cost: 1234, affordable: false } })
+    expect(wrapper.get('button').text()).toContain('1.23k')
+    expect(wrapper.get('button').attributes('disabled')).toBeDefined()
   })
 })
 

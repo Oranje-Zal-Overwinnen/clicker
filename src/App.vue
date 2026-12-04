@@ -15,7 +15,7 @@ function onReset(): void {
   <main class="app">
     <header class="app__header">
       <h1>Clicker</h1>
-      <button class="app__reset" type="button" @click="onReset">Reset</button>
+      <button class="app__reset" type="button" aria-label="Reset spel" @click="onReset">Reset</button>
     </header>
 
     <div class="app__play">
