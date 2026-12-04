@@ -18,6 +18,11 @@ export interface UpgradeWithCost extends Upgrade {
   affordable: boolean
 }
 
+export const STORAGE_KEY = 'clicker-game-state-v1'
+
+/** Offline winst is gemaximeerd op 8 uur. */
+export const MAX_OFFLINE_SECONDS = 8 * 60 * 60
+
 export const DEFAULT_UPGRADES: readonly Upgrade[] = [
   { id: 'cursor', name: 'Cursor', baseCost: 10, costMultiplier: 1.15, pps: 0.2, owned: 0 },
   { id: 'helper', name: 'Helper', baseCost: 100, costMultiplier: 1.15, pps: 1, owned: 0 },
