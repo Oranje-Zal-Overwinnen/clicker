@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import App from './App.vue'
+import { STORAGE_KEY } from './types'
 
 describe('App', () => {
+  beforeEach(() => localStorage.clear())
+  afterEach(() => vi.restoreAllMocks())
+
   it('klik op de knop verhoogt punten in de UI', async () => {
     const wrapper = mount(App)
     await wrapper.get('.clicker-button').trigger('click')
@@ -22,6 +26,29 @@ describe('App', () => {
 
     expect(wrapper.get('.clicker-button').text()).toContain('0')
     expect(wrapper.get('.stats').text()).toContain('0.2')
+    wrapper.unmount()
+  })
+
+  it('reset vraagt bevestiging en wist alleen na bevestigen', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const wrapper = mount(App)
+
+    await wrapper.get('.clicker-button').trigger('click')
+    await wrapper.get('.app__reset').trigger('click')
+    expect(wrapper.get('.clicker-button').text()).toContain('1')
+
+    confirm.mockReturnValue(true)
+    await wrapper.get('.app__reset').trigger('click')
+    expect(wrapper.get('.clicker-button').text()).toContain('0')
+    wrapper.unmount()
+  })
+
+  it('slaat state op bij pagehide', async () => {
+    const wrapper = mount(App)
+    await wrapper.get('.clicker-button').trigger('click')
+    window.dispatchEvent(new Event('pagehide'))
+
+    expect(localStorage.getItem(STORAGE_KEY)).not.toBeNull()
     wrapper.unmount()
   })
 })

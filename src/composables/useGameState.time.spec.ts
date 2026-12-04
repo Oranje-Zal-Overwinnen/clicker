@@ -12,6 +12,10 @@ class MemoryStorage implements GameStorage {
   setItem(key: string, value: string): void {
     this.data.set(key, value)
   }
+
+  removeItem(key: string): void {
+    this.data.delete(key)
+  }
 }
 
 const upgradesWithHelper = (owned: number) =>
